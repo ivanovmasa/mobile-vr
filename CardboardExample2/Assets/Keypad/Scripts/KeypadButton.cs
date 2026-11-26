@@ -19,12 +19,25 @@ namespace NavKeypad
         [SerializeField] private float gazeTimeToPressButton = 2f;
         private bool isGazedAt = false;
         private float gazeDuration = 0f;
+        private MeshRenderer meshRenderer;
+
+        [Header("Button Colors")]
+        [SerializeField] private Color defaultColor = Color.grey;
+        [SerializeField] private Color gazeColor = Color.yellow;
+
+        private void Awake()
+        {
+            meshRenderer = GetComponent<MeshRenderer>();
+            meshRenderer.material.color = defaultColor;
+        }
 
         private void Update()
         {
             if (!isGazedAt) return;
 
             gazeDuration += Time.deltaTime;
+
+            meshRenderer.material.color = Color.Lerp(defaultColor, gazeColor, gazeDuration / gazeTimeToPressButton);
 
             if (gazeDuration >= gazeTimeToPressButton)
             {
@@ -48,7 +61,7 @@ namespace NavKeypad
         {
             isGazedAt = false;
             gazeDuration = 0f;
-            //meshRenderer.material.color = defaultColor;
+            meshRenderer.material.color = defaultColor;
         }
 
         public void PressButton()

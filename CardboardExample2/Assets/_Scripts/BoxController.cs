@@ -1,0 +1,102 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using static System.Runtime.CompilerServices.RuntimeHelpers;
+
+public class BoxController : MonoBehaviour
+{
+
+    [SerializeField] private float gazeTimeToInteract = 2f;
+    private bool isGazedAt = false;
+    private float gazeDuration = 0f;
+
+    private MeshRenderer meshRenderer;
+
+    [Header("Button Colors")]
+    [SerializeField] private Color defaultColor = Color.grey;
+    [SerializeField] private Color gazeColor = Color.yellow;
+
+    [Header("Lid Animation Settings")]
+    [SerializeField] private Transform lid;
+    [SerializeField] private float openAngle = -90f;
+    [SerializeField] private float lidMovementSpeed = 0.6f;
+
+    private Vector3 closedPosition;
+    private Quaternion closedRotation;
+    private float currentAngle = 0f;
+    private bool isOpen = false;
+    private bool moving = false;
+
+    private void Awake()
+    {
+        closedPosition = lid.localPosition;
+        closedRotation = lid.localRotation;
+        meshRenderer = GetComponent<MeshRenderer>();
+        meshRenderer.material.color = defaultColor;
+    }
+
+    void Update()
+    {
+        if (!isGazedAt || moving) return;
+
+        gazeDuration += Time.deltaTime;
+        meshRenderer.material.color = Color.Lerp(defaultColor, gazeColor, gazeDuration / gazeTimeToInteract);
+
+        if (gazeDuration >= gazeTimeToInteract)
+        {
+            isOpen = !isOpen;
+            StartCoroutine(AnimateLid(isOpen ? openAngle : 0f));
+            ResetGaze();
+        }
+
+    }
+
+    private IEnumerator AnimateLid(float targetAngle)
+    {
+        moving = true;
+        float startAngle = currentAngle;
+
+        float elapsed = 0f;
+        while (elapsed < lidMovementSpeed)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / lidMovementSpeed);
+            SetLidAngle(Mathf.Lerp(startAngle, targetAngle, t));
+            yield return null;
+        }
+
+        SetLidAngle(targetAngle);
+        moving = false;
+    }
+    private void SetLidAngle(float angle)
+    {
+        lid.localPosition = closedPosition;
+        lid.localRotation = closedRotation;
+
+        Vector3 pivot = lid.TransformPoint(Vector3.zero);
+        Vector3 axis = lid.TransformDirection(Vector3.right);
+        lid.RotateAround(pivot, axis, angle);
+
+        currentAngle = angle;
+    }
+
+    public void OnPointerEnter()
+    {
+        isGazedAt = true;
+        // Instant color change.
+        // meshRenderer.material.color = gazeColor;
+    }
+
+    public void OnPointerExit()
+    {
+        ResetGaze();
+    }
+
+    private void ResetGaze()
+    {
+        isGazedAt = false;
+        gazeDuration = 0f;
+        meshRenderer.material.color = defaultColor;
+    }
+}
