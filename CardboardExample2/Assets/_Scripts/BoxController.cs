@@ -13,7 +13,7 @@ public class BoxController : MonoBehaviour
 
     private MeshRenderer meshRenderer;
 
-    [Header("Button Colors")]
+    [Header("Box Colors")]
     [SerializeField] private Color defaultColor = Color.grey;
     [SerializeField] private Color gazeColor = Color.yellow;
 

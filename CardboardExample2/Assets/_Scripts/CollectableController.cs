@@ -15,16 +15,19 @@ public class NewBehaviourScript : MonoBehaviour
     [Header("Collectable Colors")]
     [SerializeField] private Color defaultColor = Color.grey;
     [SerializeField] private Color gazeColor = Color.yellow;
-    // Start is called before the first frame update
     private Renderer[] renderers;
+    Material glowing;
+    Color emissionColor;
 
     private void Awake()
     {
-        // The visible mesh may be on child objects, so grab all of them.
         renderers = GetComponentsInChildren<Renderer>();
-        if (renderers.Length == 0)
-            Debug.LogError($"{name}: no Renderer found on this object or its children.", this);
-
+        foreach (var r in renderers)
+            if(r.name == "Inner") { 
+                glowing = r.material;
+                emissionColor = glowing.GetColor("_EmissionColor");
+            }
+        
         SetColor(defaultColor);
     }
 
@@ -35,6 +38,9 @@ public class NewBehaviourScript : MonoBehaviour
         gazeDuration += Time.deltaTime;
         SetColor(Color.Lerp(defaultColor, gazeColor, gazeDuration / gazeTimeToInteract));
 
+        //glowing.EnableKeyword("_EMISSION");
+        //glowing.SetColor("_EmissionColor", Color.Lerp(emissionColor, gazeColor, gazeDuration / gazeTimeToInteract));
+
         if (gazeDuration >= gazeTimeToInteract)
         {
             Debug.Log("Gaze duration reached. Triggering interaction.");
@@ -42,17 +48,23 @@ public class NewBehaviourScript : MonoBehaviour
         }
     }
 
-    // Called by CardboardReticlePointer.
-    public void OnPointerEnter() => isGazedAt = true;
+    public void OnPointerEnter()
+    {
+        isGazedAt = true;
+    }
 
-    // Called by CardboardReticlePointer.
-    public void OnPointerExit() => ResetGaze();
+    public void OnPointerExit()
+    {
+        ResetGaze();
+    }
 
     private void ResetGaze()
     {
         isGazedAt = false;
         gazeDuration = 0f;
         SetColor(defaultColor);
+        //glowing.EnableKeyword("_EMISSION");
+        //glowing.SetColor("_EmissionColor", emissionColor);
     }
 
     private void SetColor(Color c)
