@@ -1,9 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 
-public class NewBehaviourScript : MonoBehaviour
+[RequireComponent(typeof(Rigidbody))]
+public class CollectableController : MonoBehaviour
 {
 
     [SerializeField] private float gazeTimeToInteract = 2f;
@@ -16,18 +14,30 @@ public class NewBehaviourScript : MonoBehaviour
     [SerializeField] private Color defaultColor = Color.grey;
     [SerializeField] private Color gazeColor = Color.yellow;
     private Renderer[] renderers;
+
+    [Header("Glow")]
+    [SerializeField] private Renderer glowingRenderer;
+
     Material glowing;
     Color emissionColor;
+
+    public bool IsHeld { get; private set; }
+
+    private Rigidbody rb;
+    private Collider[] colliders;
 
     private void Awake()
     {
         renderers = GetComponentsInChildren<Renderer>();
-        foreach (var r in renderers)
-            if(r.name == "Inner") { 
-                glowing = r.material;
-                emissionColor = glowing.GetColor("_EmissionColor");
-            }
-        
+        rb = GetComponent<Rigidbody>();
+        colliders = GetComponentsInChildren<Collider>();
+
+        if (glowingRenderer != null)
+        {
+            glowing = glowingRenderer.material;
+            emissionColor = glowing.GetColor("_EmissionColor");
+        }
+
         SetColor(defaultColor);
     }
 
@@ -38,12 +48,15 @@ public class NewBehaviourScript : MonoBehaviour
         gazeDuration += Time.deltaTime;
         SetColor(Color.Lerp(defaultColor, gazeColor, gazeDuration / gazeTimeToInteract));
 
-        //glowing.EnableKeyword("_EMISSION");
-        //glowing.SetColor("_EmissionColor", Color.Lerp(emissionColor, gazeColor, gazeDuration / gazeTimeToInteract));
+        if (glowing != null)
+        {
+            glowing.EnableKeyword("_EMISSION");
+            glowing.SetColor("_EmissionColor", Color.Lerp(emissionColor, gazeColor, gazeDuration / gazeTimeToInteract));
+        }
 
         if (gazeDuration >= gazeTimeToInteract)
         {
-            Debug.Log("Gaze duration reached. Triggering interaction.");
+            PlayerPickupHandler.Instance.PickUp(this);
             ResetGaze();
         }
     }
@@ -63,8 +76,8 @@ public class NewBehaviourScript : MonoBehaviour
         isGazedAt = false;
         gazeDuration = 0f;
         SetColor(defaultColor);
-        //glowing.EnableKeyword("_EMISSION");
-        //glowing.SetColor("_EmissionColor", emissionColor);
+        glowing.EnableKeyword("_EMISSION");
+        glowing.SetColor("_EmissionColor", emissionColor);
     }
 
     private void SetColor(Color c)
