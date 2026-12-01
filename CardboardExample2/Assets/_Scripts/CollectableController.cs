@@ -4,7 +4,7 @@ using UnityEngine;
 public class CollectableController : MonoBehaviour
 {
 
-    [SerializeField] private float gazeTimeToInteract = 2f;
+    [SerializeField] private float gazeTimeToInteract = 0.5f;
     private bool isGazedAt = false;
     private float gazeDuration = 0f;
 
