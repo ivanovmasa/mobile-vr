@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -14,10 +15,14 @@ public class BoxController : MonoBehaviour
     [SerializeField] private Color defaultColor = Color.grey;
     [SerializeField] private Color gazeColor = Color.yellow;
 
+
+    public enum Axis { X, Y, Z }
+
     [Header("Lid Animation Settings")]
     [SerializeField] private Transform lid;
     [SerializeField] private float openAngle = -90f;
     [SerializeField] private float lidMovementSpeed = 0.6f;
+    [SerializeField] private Axis rotationAxis = Axis.X;
 
     private Vector3 closedPosition;
     private Quaternion closedRotation;
@@ -72,10 +77,25 @@ public class BoxController : MonoBehaviour
         lid.localRotation = closedRotation;
 
         Vector3 pivot = lid.TransformPoint(Vector3.zero);
-        Vector3 axis = lid.TransformDirection(Vector3.right);
+        Vector3 axis = lid.TransformDirection(GetAxisVector());
         lid.RotateAround(pivot, axis, angle);
 
         currentAngle = angle;
+    }
+
+    private Vector3 GetAxisVector()
+    {
+        switch (rotationAxis)
+        {
+            case Axis.X:
+                return Vector3.right;
+            case Axis.Y:
+                return Vector3.up;
+            case Axis.Z:
+                return Vector3.forward;
+            default:
+                return Vector3.right;
+        }
     }
 
     public void OnPointerEnter()

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.Events;
 
 namespace NavKeypad
@@ -20,6 +21,9 @@ namespace NavKeypad
         [Header("Settings")]
         [SerializeField] private string accessGrantedText = "Granted";
         [SerializeField] private string accessDeniedText = "Denied";
+        [SerializeField] private string itemsNotInsideText = "Items Not Inside";
+        [SerializeField] private Collider boxInsideCollider;
+        [SerializeField] private int numberOfItemsRequiredInside = 4;
 
         [Header("Visuals")]
         [SerializeField] private float displayResultTime = 1f;
@@ -29,6 +33,7 @@ namespace NavKeypad
         [SerializeField] private Color screenNormalColor = new Color(0.98f, 0.50f, 0.032f, 1f); //orangy
         [SerializeField] private Color screenDeniedColor = new Color(1f, 0f, 0f, 1f); //red
         [SerializeField] private Color screenGrantedColor = new Color(0f, 0.62f, 0.07f); //greenish
+        [SerializeField] private Color screenErrorColor = new Color(0f, 0.75f, 1f); //cyanish
         [Header("SoundFx")]
         [SerializeField] private AudioClip buttonClickedSfx;
         [SerializeField] private AudioClip accessDeniedSfx;
@@ -36,12 +41,11 @@ namespace NavKeypad
         [Header("Component References")]
         [SerializeField] private Renderer panelMesh;
         [SerializeField] private TMP_Text keypadDisplayText;
-        [SerializeField] private AudioSource audioSource;
-
 
         private string currentInput;
         private bool displayingResult = false;
         private bool accessWasGranted = false;
+        private bool areItemsInside = false;
 
         private void Awake()
         {
@@ -53,7 +57,7 @@ namespace NavKeypad
         //Gets value from pressedbutton
         public void AddInput(string input)
         {
-            audioSource.PlayOneShot(buttonClickedSfx);
+            AudioManager.Instance.PlaySound(buttonClickedSfx);
             if (displayingResult || accessWasGranted) return;
             switch (input)
             {
@@ -75,7 +79,15 @@ namespace NavKeypad
         {
             if (int.TryParse(currentInput, out var currentKombo))
             {
-                bool granted = currentKombo == keypadCombo;
+                if (boxInsideCollider == null) 
+                {
+                    Debug.LogWarning("Box Inside Collider is not assigned in the inspector.");
+                    return;
+                }
+
+                areItemsInside = CountItemsInsideBox() == numberOfItemsRequiredInside;
+
+                bool granted = currentKombo == keypadCombo && areItemsInside;
                 if (!displayingResult)
                 {
                     StartCoroutine(DisplayResultRoutine(granted));
@@ -94,7 +106,10 @@ namespace NavKeypad
             displayingResult = true;
 
             if (granted) AccessGranted();
-            else AccessDenied();
+            else if (!areItemsInside)
+                ItemsNotInside();
+            else
+                AccessDenied();
 
             yield return new WaitForSeconds(displayResultTime);
             displayingResult = false;
@@ -103,13 +118,35 @@ namespace NavKeypad
             panelMesh.material.SetVector("_EmissionColor", screenNormalColor * screenIntensity);
 
         }
+        
+        private int CountItemsInsideBox()
+        {
+            var colliders = Physics.OverlapBox(boxInsideCollider.bounds.center, boxInsideCollider.bounds.extents, boxInsideCollider.transform.rotation);
+            int count = 0;
+            foreach (var collider in colliders)
+            {
+                if (collider.CompareTag("Collectable"))
+                {
+                    count++;
+                }
+            }
+            return count;
+        }
 
         private void AccessDenied()
         {
             keypadDisplayText.text = accessDeniedText;
             onAccessDenied?.Invoke();
             panelMesh.material.SetVector("_EmissionColor", screenDeniedColor * screenIntensity);
-            audioSource.PlayOneShot(accessDeniedSfx);
+            AudioManager.Instance.PlaySound(accessDeniedSfx);
+        }
+
+        private void ItemsNotInside()
+        {
+            keypadDisplayText.text = itemsNotInsideText;
+            onAccessDenied?.Invoke();
+            panelMesh.material.SetVector("_EmissionColor", screenErrorColor * screenIntensity);
+            AudioManager.Instance.PlaySound(accessDeniedSfx);
         }
 
         private void ClearInput()
@@ -124,7 +161,7 @@ namespace NavKeypad
             keypadDisplayText.text = accessGrantedText;
             onAccessGranted?.Invoke();
             panelMesh.material.SetVector("_EmissionColor", screenGrantedColor * screenIntensity);
-            audioSource.PlayOneShot(accessGrantedSfx);
+            AudioManager.Instance.PlaySound(accessGrantedSfx);
         }
 
     }

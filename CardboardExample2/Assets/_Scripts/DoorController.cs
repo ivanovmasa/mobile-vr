@@ -5,17 +5,22 @@ using UnityEngine;
 
 public class DoorController : MonoBehaviour
 {
-
+    [Header("Door Settings")]
     [SerializeField] private float slideDistance = 4.5f;   
     [SerializeField] private float slideDuration = 4f;
+
+    [Header("Effects")]
+    [SerializeField] private AudioClip doorSoundEffect;
 
     private bool isOpen = false;
     public void SlideUp() 
     {
         if (isOpen) return;      
 
-        isOpen = true;
+        isOpen = true;        
+        AudioManager.Instance.PlaySound(doorSoundEffect);
         StartCoroutine(Slide(Vector3.up * slideDistance));
+
     }
 
     private IEnumerator Slide(Vector3 offset)

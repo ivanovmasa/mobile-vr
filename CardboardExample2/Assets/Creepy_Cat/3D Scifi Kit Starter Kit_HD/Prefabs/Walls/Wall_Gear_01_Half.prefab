@@ -43,7 +43,6 @@ GameObject:
   - component: {fileID: 466344}
   - component: {fileID: 3366344}
   - component: {fileID: 2366344}
-  - component: {fileID: 6172456823896336032}
   m_Layer: 0
   m_Name: Wall_Gear_01_Half
   m_TagString: Untagged
@@ -118,28 +117,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &6172456823896336032
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 166344}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 4300000, guid: bab3c3fbdb87a4919a580357e72db70f, type: 3}
 --- !u!1 &166346
 GameObject:
   m_ObjectHideFlags: 0
@@ -152,6 +129,7 @@ GameObject:
   - component: {fileID: 3366346}
   - component: {fileID: 2366346}
   - component: {fileID: 3322702289062892723}
+  - component: {fileID: 3825796483878014742}
   m_Layer: 6
   m_Name: Door_Left
   m_TagString: Untagged
@@ -246,6 +224,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.18909255, y: 1.1644323, z: 2.0310433}
   m_Center: {x: 0.09454863, y: 0.5276221, z: 0.000000715256}
+--- !u!114 &3825796483878014742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166346}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gazeTimeToInteract: 2
+  defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  lid: {fileID: 466346}
+  openAngle: -90
+  lidMovementSpeed: 0.6
+  rotationAxis: 2
 --- !u!1 &166348
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,6 +255,7 @@ GameObject:
   - component: {fileID: 3366348}
   - component: {fileID: 2366348}
   - component: {fileID: 4294897791770681329}
+  - component: {fileID: 3390871184793508730}
   m_Layer: 6
   m_Name: Door_Right
   m_TagString: Untagged
@@ -352,6 +350,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.18909238, y: 1.1644323, z: 2.0310423}
   m_Center: {x: 0.094548576, y: 0.5276197, z: 0.00000083446514}
+--- !u!114 &3390871184793508730
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166348}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gazeTimeToInteract: 2
+  defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  lid: {fileID: 466348}
+  openAngle: -90
+  lidMovementSpeed: 0.6
+  rotationAxis: 2
 --- !u!1 &175898
 GameObject:
   m_ObjectHideFlags: 0
