@@ -1,0 +1,73 @@
+using UnityEngine;
+
+public class FreeTeleport : MonoBehaviour
+{
+    [SerializeField] private float maxDistance = 15f;
+    [SerializeField] private float timeToTeleport = 2f;
+    [Tooltip("How far the players gaze can deviate from the target spot.")]
+    [SerializeField] private float delta = 0.5f;
+
+    private Camera cam;
+    private Rigidbody rb;
+
+    private Vector3 teleportTarget;
+    private bool hasTarget = false;
+    private float gazeDuration = 0f;
+
+    private void Awake()
+    {
+        cam = Camera.main;
+        rb = GetComponent<Rigidbody>();
+    }
+
+    void Update()
+    {
+        if (!TryGetTeleportTarget(out Vector3 point))
+        {
+            ResetGaze();
+            return;
+        }
+
+        if (!hasTarget || Vector3.Distance(point, teleportTarget) > delta)
+        {
+            hasTarget = true;
+            teleportTarget = point;
+            gazeDuration = 0f;
+        }
+
+        gazeDuration += Time.deltaTime;
+
+        if (gazeDuration >= timeToTeleport)
+        {
+            TeleportPlayerToPosition(teleportTarget);
+            ResetGaze();
+        }
+
+    }
+
+    private void ResetGaze()
+    {
+        hasTarget = false;
+        gazeDuration = 0f;
+    }
+
+    private bool TryGetTeleportTarget(out Vector3 target)
+    {
+        target = Vector3.zero;
+        Ray gazeRay = new(cam.transform.position, cam.transform.forward);
+        if (!Physics.Raycast(gazeRay, out RaycastHit hit, maxDistance) ||
+            !hit.collider.CompareTag("Floor"))
+            return false;
+
+        target = hit.point;
+        return true;
+    }
+
+    private void TeleportPlayerToPosition(Vector3 targetPosition)
+    {
+        // Move to the teleporter horizontally, but keep the player's current height.
+        Vector3 teleportPosition = new Vector3(targetPosition.x, transform.position.y, targetPosition.z);
+        if (rb != null) rb.position = teleportPosition;
+        else transform.position = teleportPosition;
+    }
+}
