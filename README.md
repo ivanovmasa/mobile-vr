@@ -9,6 +9,7 @@ Assets used (all of them are from Unity asset store):
 * [Starfield Skybox](https://assetstore.unity.com/packages/2d/textures-materials/sky/starfield-skybox-92717) by Pulsar Bytes
 * [Free Food - Breakfast Time](https://assetstore.unity.com/packages/package/252878) by Boxx-Games Assets
 * [Cutlery Silverware PBR](https://assetstore.unity.com/packages/3d/props/food/cutlery-silverware-pbr-106932) by Devotid
+* [Survival Props Pack 1.0](https://assetstore.unity.com/packages/package/312823) by Anni
 
 
 

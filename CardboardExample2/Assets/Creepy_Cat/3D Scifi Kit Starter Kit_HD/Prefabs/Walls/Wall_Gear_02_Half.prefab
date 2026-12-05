@@ -43,7 +43,9 @@ GameObject:
   - component: {fileID: 432580}
   - component: {fileID: 3332580}
   - component: {fileID: 2332580}
-  m_Layer: 0
+  - component: {fileID: 2875851066966588376}
+  - component: {fileID: 8157738462840405190}
+  m_Layer: 6
   m_Name: Door_Right_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -115,6 +117,46 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &2875851066966588376
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132580}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.16565719, y: 0.48583305, z: 1.1583833}
+  m_Center: {x: 0.082828134, y: 0.20478338, z: -0.0000019669533}
+--- !u!114 &8157738462840405190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gazeTimeToInteract: 2
+  defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  lid: {fileID: 0}
+  openAngle: -90
+  lidMovementSpeed: 0.6
+  rotationAxis: 0
 --- !u!1 &132582
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,7 +168,8 @@ GameObject:
   - component: {fileID: 432582}
   - component: {fileID: 3332582}
   - component: {fileID: 2332582}
-  m_Layer: 0
+  - component: {fileID: 433484810991144004}
+  m_Layer: 6
   m_Name: Door_Right_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,6 +241,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &433484810991144004
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132582}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.16565749, y: 0.9086316, z: 1.2132481}
+  m_Center: {x: 0.08282862, y: 0.0049593505, z: -0.51286536}
 --- !u!1 &132584
 GameObject:
   m_ObjectHideFlags: 0
@@ -209,7 +273,8 @@ GameObject:
   - component: {fileID: 432584}
   - component: {fileID: 3332584}
   - component: {fileID: 2332584}
-  m_Layer: 0
+  - component: {fileID: 1696236294303137326}
+  m_Layer: 6
   m_Name: Door_Left_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -281,6 +346,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &1696236294303137326
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132584}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.16565716, y: 0.90863097, z: 1.2132473}
+  m_Center: {x: 0.08282776, y: -0.004472971, z: -0.5128691}
 --- !u!1 &132586
 GameObject:
   m_ObjectHideFlags: 0
@@ -292,7 +378,8 @@ GameObject:
   - component: {fileID: 432586}
   - component: {fileID: 3332586}
   - component: {fileID: 2332586}
-  m_Layer: 0
+  - component: {fileID: 3166542363242085577}
+  m_Layer: 6
   m_Name: Door_Left_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -364,6 +451,27 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!65 &3166542363242085577
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132586}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.16565731, y: 0.90863144, z: 1.213248}
+  m_Center: {x: 0.082829274, y: -0.005868424, z: -0.5128693}
 --- !u!1 &132588
 GameObject:
   m_ObjectHideFlags: 0
@@ -375,6 +483,7 @@ GameObject:
   - component: {fileID: 432588}
   - component: {fileID: 3332588}
   - component: {fileID: 2332588}
+  - component: {fileID: 4435363874393712221}
   m_Layer: 0
   m_Name: Wall_Gear_02_Half
   m_TagString: Untagged
@@ -451,3 +560,25 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!64 &4435363874393712221
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 132588}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 4300000, guid: 4eed81b28124d4dc6bab1180d5aa173c, type: 3}
