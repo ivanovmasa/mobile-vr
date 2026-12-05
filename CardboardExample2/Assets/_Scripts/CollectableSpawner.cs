@@ -4,6 +4,7 @@ public class CollectableSpawner : MonoBehaviour
 {
     [SerializeField] private GameObject roomLocations;
     [SerializeField] private GameObject collectable;
+    private GameObject spawnPoint;
 
     // Start is called before the first frame update
     void Start()
@@ -13,13 +14,14 @@ public class CollectableSpawner : MonoBehaviour
 
     private void SpawnCollectables()
     {
-        collectable.transform.position = GetRandomSpawnPoint();
+        GetRandomSpawnPoint();
+        collectable.transform.position = spawnPoint.transform.position;
+        collectable.transform.rotation = spawnPoint.transform.rotation;
     }
 
-    private Vector3 GetRandomSpawnPoint()
+    private void GetRandomSpawnPoint()
     {
         var random = new System.Random();
-        GameObject spawnPoint = roomLocations.transform.GetChild(random.Next(0, roomLocations.transform.childCount)).gameObject;
-        return spawnPoint.transform.position;
+        spawnPoint = roomLocations.transform.GetChild(random.Next(0, roomLocations.transform.childCount)).gameObject;
     }
 }
