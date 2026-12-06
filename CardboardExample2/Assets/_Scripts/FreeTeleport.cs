@@ -70,4 +70,11 @@ public class FreeTeleport : MonoBehaviour
         if (rb != null) rb.position = teleportPosition;
         else transform.position = teleportPosition;
     }
+
+    private void OnDisable()
+    {
+        hasTarget = false;
+        gazeDuration = 0f;
+        teleportTarget = Vector3.zero;
+    }
 }

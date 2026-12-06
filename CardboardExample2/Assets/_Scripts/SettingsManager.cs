@@ -1,0 +1,77 @@
+using System;
+using UnityEngine;
+
+public enum LocomotionMode { LookToWalk, FreeTeleport }
+
+public class SettingsManager : PersistentSingleton<SettingsManager>
+{
+    private const string MusicVolumeKey = "MusicVolume";
+    private const string EffectsVolumeKey = "EffectsVolume";
+    private const string LocomotionModeKey = "LocomotionMode";
+    private const string GazeToInteractDurationKey = "GazeToInteractDuration";
+
+    public LocomotionMode Locomotion { get; private set; }
+    public float MusicVolume { get; private set; }
+    public float EffectsVolume { get; private set; } 
+    public float GazeToInteractDuration { get; private set; }
+
+
+    public event Action<LocomotionMode> LocomotionChanged;
+    public event Action VolumeChanged;
+    public event Action GazeToInteractDurationChanged;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        if (Instance != this) return;
+        Load();
+    }
+
+    public void Load()
+    {
+        MusicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, 1f);
+        EffectsVolume = PlayerPrefs.GetFloat(EffectsVolumeKey, 1f);
+        Locomotion = (LocomotionMode)PlayerPrefs.GetInt(LocomotionModeKey, (int)LocomotionMode.LookToWalk);
+        GazeToInteractDuration = PlayerPrefs.GetFloat(GazeToInteractDurationKey, 2f);
+    }
+
+    public void SetLocomotionMode(LocomotionMode mode)
+    {
+        Locomotion = mode;
+        PlayerPrefs.SetInt(LocomotionModeKey, (int)mode);
+        LocomotionChanged?.Invoke(mode);
+        PlayerPrefs.Save();
+    }
+
+    public void ToggleLocomotion()
+    {
+        SetLocomotionMode(Locomotion == LocomotionMode.LookToWalk
+            ? LocomotionMode.FreeTeleport
+            : LocomotionMode.LookToWalk);
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        MusicVolume = volume;
+        PlayerPrefs.SetFloat(MusicVolumeKey, volume);   
+        VolumeChanged?.Invoke();
+        PlayerPrefs.Save();
+    }
+
+    public void SetEffectsVolume(float volume)
+    {
+        EffectsVolume = volume;
+        PlayerPrefs.SetFloat(EffectsVolumeKey, volume);
+        VolumeChanged?.Invoke();
+        PlayerPrefs.Save();
+    }
+
+    public void SetGazeToInteractDuration(float duration)
+    {
+        GazeToInteractDuration = duration;
+        PlayerPrefs.SetFloat(GazeToInteractDurationKey, duration);
+        GazeToInteractDurationChanged?.Invoke();
+        PlayerPrefs.Save();
+    }
+
+}

@@ -36,6 +36,24 @@ public class AudioManager : PersistentSingleton<AudioManager>
     [SerializeField] private AudioSource musicAudioSource;
     [SerializeField] private AudioSource effectsAudioSource;
 
+    private void Start()
+    {
+        ApplyVolumes();
+        SettingsManager.Instance.VolumeChanged += ApplyVolumes;
+    }
+
+    private void ApplyVolumes()
+    {
+        ChangeMusicVolume(SettingsManager.Instance.MusicVolume);
+        ChangeEffectsVolume(SettingsManager.Instance.EffectsVolume);
+    }
+
+    private void OnDestroy()
+    {
+        if (SettingsManager.Instance != null)
+            SettingsManager.Instance.VolumeChanged -= ApplyVolumes;
+    }
+
     public void PlaySound(AudioClip audioClip)
     {
         effectsAudioSource.PlayOneShot(audioClip);

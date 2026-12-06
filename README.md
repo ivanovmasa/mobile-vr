@@ -18,4 +18,13 @@ Assets used (all of them are from Unity asset store):
 Music and sound effects:
 
 * [Music: 'Fear Of A Dark Winter' by Anthem Falls on #Uppbeat](https://uppbeat.io/c/anthem-falls)
+* metal-thud.wav by CaptainYulef -- https://freesound.org/s/638613/ -- License: Creative Commons 0
+* MetalThud.wav by JamGrif -- https://freesound.org/s/682643/ -- License: Creative Commons 0
+* Hatch/Door Open by JustInvoke -- https://freesound.org/s/446108/ -- License: Attribution 4.0
+* Opening Garage Door Handle 9.wav by F.M.Audio -- https://freesound.org/s/620434/ -- License: Attribution 4.0
+* Metal\_Hatch\_Small\_Open\_03 by Rudmer\_Rotteveel -- https://freesound.org/s/718445/ -- License: Creative Commons 0
+* Metal\_Hatch\_Small\_Close\_01 by Rudmer\_Rotteveel -- https://freesound.org/s/718440/ -- License: Creative Commons 0
+* 10480 metal door closing.wav by Robinhood76 -- https://freesound.org/s/622077/ -- License: Attribution NonCommercial 4.0
+* Closing Metal Door.wav by Mrthenoronha -- https://freesound.org/s/405418/ -- License: Attribution NonCommercial 4.0
+* door close 3.wav by theplax -- https://freesound.org/s/609734/ -- License: Attribution 4.0
 

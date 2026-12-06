@@ -2393,6 +2393,8 @@ MonoBehaviour:
   gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  droppedSoundEffects: []
+  muteDuration: 0.5
   glowingRenderer: {fileID: 215663542}
 --- !u!65 &215663546
 BoxCollider:
@@ -3787,6 +3789,70 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3390871184793508730, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3390871184793508730, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[0]
+      value: 
+      objectReference: {fileID: 8300000, guid: b9c7d6fac2ea93742b6984dc0e1f39ea, type: 3}
+    - target: {fileID: 3390871184793508730, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[1]
+      value: 
+      objectReference: {fileID: 8300000, guid: b1c9ff1053b428945a5d59ae2c1fd728, type: 3}
+    - target: {fileID: 3390871184793508730, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[2]
+      value: 
+      objectReference: {fileID: 8300000, guid: 6a8c91f9ff9b33c419600abc1fc1943b, type: 3}
+    - target: {fileID: 3390871184793508730, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[3]
+      value: 
+      objectReference: {fileID: 8300000, guid: ae12da8efb7e40c4f86d72a26f19aa0c, type: 3}
+    - target: {fileID: 3390871184793508730, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[4]
+      value: 
+      objectReference: {fileID: 8300000, guid: dcdc09221234fd445b51dd10f75e1047, type: 3}
+    - target: {fileID: 3390871184793508730, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[5]
+      value: 
+      objectReference: {fileID: 8300000, guid: d8cd122a5c95a9c4a84498c719230eef, type: 3}
+    - target: {fileID: 3390871184793508730, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[6]
+      value: 
+      objectReference: {fileID: 8300000, guid: 82882251b3bd32b449c7807e70c7e68a, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[0]
+      value: 
+      objectReference: {fileID: 8300000, guid: b9c7d6fac2ea93742b6984dc0e1f39ea, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[1]
+      value: 
+      objectReference: {fileID: 8300000, guid: b1c9ff1053b428945a5d59ae2c1fd728, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[2]
+      value: 
+      objectReference: {fileID: 8300000, guid: 6a8c91f9ff9b33c419600abc1fc1943b, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[3]
+      value: 
+      objectReference: {fileID: 8300000, guid: ae12da8efb7e40c4f86d72a26f19aa0c, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[4]
+      value: 
+      objectReference: {fileID: 8300000, guid: dcdc09221234fd445b51dd10f75e1047, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[5]
+      value: 
+      objectReference: {fileID: 8300000, guid: d8cd122a5c95a9c4a84498c719230eef, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[6]
+      value: 
+      objectReference: {fileID: 8300000, guid: 82882251b3bd32b449c7807e70c7e68a, type: 3}
     m_RemovedComponents:
     - {fileID: 7978202301688415757, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
     m_RemovedGameObjects: []
@@ -5008,13 +5074,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lid: {fileID: 664549007}
   openAngle: -90
   lidMovementSpeed: 0.6
   rotationAxis: 1
+  openedAndClosedSoundEffects: []
 --- !u!1 &674979293 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 176932, guid: a6899fb2bdf074b849737fb13a5b2863, type: 3}
@@ -5289,13 +5355,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lid: {fileID: 798065130}
   openAngle: -90
   lidMovementSpeed: 0.6
   rotationAxis: 1
+  openedAndClosedSoundEffects: []
 --- !u!1 &798801673
 GameObject:
   m_ObjectHideFlags: 0
@@ -7471,6 +7537,7 @@ GameObject:
   - component: {fileID: 1136334794}
   - component: {fileID: 1136334800}
   - component: {fileID: 1136334801}
+  - component: {fileID: 1136334802}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -7699,6 +7766,20 @@ MonoBehaviour:
   maxDistance: 100
   timeToTeleport: 2
   delta: 0.5
+--- !u!114 &1136334802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1136334793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b76bad7972d2fec4788c7e9743489819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lookToWalk: {fileID: 1136334795}
+  freeTeleport: {fileID: 1136334801}
 --- !u!1001 &1142875812
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8014,8 +8095,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1179732996}
   - component: {fileID: 1179732995}
+  - component: {fileID: 1179732997}
   m_Layer: 0
-  m_Name: AudioManager
+  m_Name: Managers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8043,7 +8125,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1179732994}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8052,6 +8134,18 @@ Transform:
   - {fileID: 510990719}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1179732997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1179732994}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e289beda1550ecf4eb0d554934e0f411, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1180498036
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8672,6 +8766,10 @@ MonoBehaviour:
   gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  droppedSoundEffects:
+  - {fileID: 8300000, guid: b13bb1dc20ae25546beca04e274c464a, type: 3}
+  - {fileID: 8300000, guid: 6828db44b57fe2049acad4767cc4faa5, type: 3}
+  muteDuration: 0.5
   glowingRenderer: {fileID: 1188511236}
 --- !u!65 &1188511240
 BoxCollider:
@@ -8842,13 +8940,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lid: {fileID: 1208351842}
   openAngle: -90
   lidMovementSpeed: 0.6
   rotationAxis: 1
+  openedAndClosedSoundEffects: []
 --- !u!1001 &1208868660
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9594,13 +9692,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lid: {fileID: 1350303507}
   openAngle: -90
   lidMovementSpeed: 0.6
   rotationAxis: 1
+  openedAndClosedSoundEffects: []
 --- !u!1001 &1353572940
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11380,6 +11478,8 @@ MonoBehaviour:
   gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  droppedSoundEffects: []
+  muteDuration: 0.5
   glowingRenderer: {fileID: 1593614092}
 --- !u!65 &1593614096
 BoxCollider:
@@ -11521,6 +11621,38 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 4300000, guid: 9c227d2c3bb8f4e30ba5e35aa5ba1171, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.size
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[0]
+      value: 
+      objectReference: {fileID: 8300000, guid: b9c7d6fac2ea93742b6984dc0e1f39ea, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[1]
+      value: 
+      objectReference: {fileID: 8300000, guid: b1c9ff1053b428945a5d59ae2c1fd728, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[2]
+      value: 
+      objectReference: {fileID: 8300000, guid: 6a8c91f9ff9b33c419600abc1fc1943b, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[3]
+      value: 
+      objectReference: {fileID: 8300000, guid: ae12da8efb7e40c4f86d72a26f19aa0c, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[4]
+      value: 
+      objectReference: {fileID: 8300000, guid: dcdc09221234fd445b51dd10f75e1047, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[5]
+      value: 
+      objectReference: {fileID: 8300000, guid: d8cd122a5c95a9c4a84498c719230eef, type: 3}
+    - target: {fileID: 3825796483878014742, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
+      propertyPath: openedAndClosedSoundEffects.Array.data[6]
+      value: 
+      objectReference: {fileID: 8300000, guid: 82882251b3bd32b449c7807e70c7e68a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -12610,13 +12742,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gazeTimeToInteract: 2
   defaultColor: {r: 0.19215688, g: 0.19215688, b: 0.19215688, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lid: {fileID: 1751092705}
   openAngle: -90
   lidMovementSpeed: 0.6
   rotationAxis: 0
+  openedAndClosedSoundEffects:
+  - {fileID: 8300000, guid: b9c7d6fac2ea93742b6984dc0e1f39ea, type: 3}
+  - {fileID: 8300000, guid: b1c9ff1053b428945a5d59ae2c1fd728, type: 3}
+  - {fileID: 8300000, guid: 6a8c91f9ff9b33c419600abc1fc1943b, type: 3}
+  - {fileID: 8300000, guid: ae12da8efb7e40c4f86d72a26f19aa0c, type: 3}
+  - {fileID: 8300000, guid: dcdc09221234fd445b51dd10f75e1047, type: 3}
+  - {fileID: 8300000, guid: d8cd122a5c95a9c4a84498c719230eef, type: 3}
+  - {fileID: 8300000, guid: 82882251b3bd32b449c7807e70c7e68a, type: 3}
 --- !u!65 &1751092704
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -14807,13 +14946,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lid: {fileID: 1904222099}
   openAngle: -90
   lidMovementSpeed: 0.6
   rotationAxis: 1
+  openedAndClosedSoundEffects: []
 --- !u!1 &1913074179
 GameObject:
   m_ObjectHideFlags: 0
@@ -17127,13 +17266,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb3d445b574304e45a9afa054456dcce, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   lid: {fileID: 2104331633}
   openAngle: -90
   lidMovementSpeed: 0.6
   rotationAxis: 1
+  openedAndClosedSoundEffects: []
 --- !u!1 &2106191497 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1244024372759254, guid: 05025ad8d71ef4d4ba078f18cd08bcd8, type: 3}
@@ -17181,6 +17320,8 @@ MonoBehaviour:
   gazeTimeToInteract: 2
   defaultColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  droppedSoundEffects: []
+  muteDuration: 0.5
   glowingRenderer: {fileID: 29488787}
 --- !u!65 &2106191500
 BoxCollider:
@@ -17475,8 +17616,8 @@ SceneRoots:
   - {fileID: 1757766570}
   - {fileID: 1136334799}
   - {fileID: 1179732996}
-  - {fileID: 1006415773}
   - {fileID: 36519174}
+  - {fileID: 1006415773}
   - {fileID: 1184508942}
   - {fileID: 1469748076}
   - {fileID: 1865705813}

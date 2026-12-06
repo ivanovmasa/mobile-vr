@@ -120,4 +120,13 @@ public class LookToWalk : MonoBehaviour
         // Normalization ensures predictable consistent speed independent of direction (avoids length's dependency on rotation and floating-point error).
         return direction.normalized;
     }
+
+    private void OnDisable()
+    {
+        isWalking = false;
+        if (audioSource.isPlaying)
+        {
+            audioSource.Stop();
+        }
+    }
 }

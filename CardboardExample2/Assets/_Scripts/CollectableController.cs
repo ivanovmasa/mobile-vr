@@ -1,3 +1,4 @@
+using UnityEditor.Rendering;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -14,6 +15,12 @@ public class CollectableController : MonoBehaviour
     [SerializeField] private Color defaultColor = Color.grey;
     [SerializeField] private Color gazeColor = Color.yellow;
     private Renderer[] renderers;
+
+
+    [Header("Effects")]
+    [SerializeField] private AudioClip[] droppedSoundEffects;
+    [Tooltip("How long the sound is muted when the scene first loads.")]
+    [SerializeField] private float muteDuration = 0.5f;
 
     [Header("Glow")]
     [SerializeField] private Renderer glowingRenderer;
@@ -59,6 +66,14 @@ public class CollectableController : MonoBehaviour
             PlayerPickupHandler.Instance.PickUp(this);
             ResetGaze();
         }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision == null || Time.timeSinceLevelLoad < muteDuration) return;
+        
+        if (droppedSoundEffects != null && droppedSoundEffects.Length > 0)
+            AudioManager.Instance.PlayRandomSound(droppedSoundEffects);
     }
 
     public void OnPointerEnter()

@@ -5,7 +5,7 @@ using UnityEngine;
 public class BoxController : MonoBehaviour
 {
 
-    [SerializeField] private float gazeTimeToInteract = 2f;
+    //[SerializeField] private float gazeTimeToInteract = 2f;
     private bool isGazedAt = false;
     private float gazeDuration = 0f;
 
@@ -23,6 +23,9 @@ public class BoxController : MonoBehaviour
     [SerializeField] private float openAngle = -90f;
     [SerializeField] private float lidMovementSpeed = 0.6f;
     [SerializeField] private Axis rotationAxis = Axis.X;
+
+    [Header("Effects")]
+    [SerializeField] private AudioClip[] openedAndClosedSoundEffects;
 
     private Vector3 closedPosition;
     private Quaternion closedRotation;
@@ -43,12 +46,18 @@ public class BoxController : MonoBehaviour
         if (!isGazedAt || moving) return;
 
         gazeDuration += Time.deltaTime;
-        meshRenderer.material.color = Color.Lerp(defaultColor, gazeColor, gazeDuration / gazeTimeToInteract);
+        float gazeTimeToInteract = SettingsManager.Instance.GazeToInteractDuration;
 
+        meshRenderer.material.color = Color.Lerp(defaultColor, gazeColor, gazeDuration / gazeTimeToInteract);
+       
         if (gazeDuration >= gazeTimeToInteract)
         {
             isOpen = !isOpen;
             StartCoroutine(AnimateLid(isOpen ? openAngle : 0f));
+
+            if (openedAndClosedSoundEffects != null && openedAndClosedSoundEffects.Length > 0)
+                AudioManager.Instance.PlayRandomSound(openedAndClosedSoundEffects);
+            
             ResetGaze();
         }
 
