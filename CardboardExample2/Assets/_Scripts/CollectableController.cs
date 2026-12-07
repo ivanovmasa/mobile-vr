@@ -8,8 +8,6 @@ public class CollectableController : MonoBehaviour
     private bool isGazedAt = false;
     private float gazeDuration = 0f;
 
-    private MeshRenderer meshRenderer;
-
     [Header("Collectable Colors")]
     [SerializeField] private Color defaultColor = Color.grey;
     [SerializeField] private Color gazeColor = Color.yellow;
@@ -30,13 +28,11 @@ public class CollectableController : MonoBehaviour
     public bool IsHeld { get; private set; }
 
     private Rigidbody rb;
-    private Collider[] colliders;
 
     private void Awake()
     {
         renderers = GetComponentsInChildren<Renderer>();
         rb = GetComponent<Rigidbody>();
-        colliders = GetComponentsInChildren<Collider>();
 
         if (glowingRenderer != null)
         {

@@ -6534,7 +6534,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79fbfbd9518aabe419d3a4a08dc08b26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultColor: {r: 0.69411767, g: 0.7647059, b: 0.76862746, a: 1}
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   disabledColor: {r: 0, g: 0, b: 1, a: 1}
   isRepeated: 0
@@ -6937,8 +6937,8 @@ GameObject:
   - component: {fileID: 680372347}
   - component: {fileID: 680372346}
   - component: {fileID: 680372345}
-  - component: {fileID: 680372344}
   - component: {fileID: 680372349}
+  - component: {fileID: 680372350}
   m_Layer: 5
   m_Name: SettingsOpened
   m_TagString: Untagged
@@ -6946,18 +6946,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!114 &680372344
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 680372343}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f626cdcf6fded7741b8455262bdb1766, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &680372345
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7059,6 +7047,21 @@ MonoBehaviour:
   walkingButton: {fileID: 2047728883}
   teleportButton: {fileID: 2069016506}
   settings: {fileID: 996173640}
+--- !u!114 &680372350
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 680372343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2492c4d5eb0c024f9d1cb3f653f0932, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  offset: {x: -0.8, y: 0.5, z: 3}
+  followAlways: 0
+  deadZoneAngle: 45
 --- !u!1 &690238059
 GameObject:
   m_ObjectHideFlags: 0
@@ -7604,7 +7607,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79fbfbd9518aabe419d3a4a08dc08b26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultColor: {r: 0.69411767, g: 0.7647059, b: 0.76862746, a: 1}
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   disabledColor: {r: 0, g: 0, b: 1, a: 1}
   isRepeated: 0
@@ -8878,7 +8881,7 @@ GameObject:
   - component: {fileID: 996173644}
   - component: {fileID: 996173643}
   - component: {fileID: 996173642}
-  - component: {fileID: 996173641}
+  - component: {fileID: 996173646}
   m_Layer: 5
   m_Name: SettingsButton
   m_TagString: Untagged
@@ -8886,18 +8889,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &996173641
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 996173640}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f626cdcf6fded7741b8455262bdb1766, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &996173642
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8968,7 +8959,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 996173640}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 2.5}
   m_LocalScale: {x: 0.01, y: 0.01, z: 0.01}
   m_ConstrainProportionsScale: 0
@@ -8981,6 +8972,21 @@ RectTransform:
   m_AnchoredPosition: {x: -2.748, y: 2.431}
   m_SizeDelta: {x: 35, y: 35}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &996173646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996173640}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2492c4d5eb0c024f9d1cb3f653f0932, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  offset: {x: -0.8, y: 0.7, z: 1.2}
+  followAlways: 1
+  deadZoneAngle: 45
 --- !u!1001 &1000334810
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11671,7 +11677,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79fbfbd9518aabe419d3a4a08dc08b26, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  defaultColor: {r: 0.69411767, g: 0.7647059, b: 0.76862746, a: 1}
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
   gazeColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   disabledColor: {r: 0, g: 0, b: 1, a: 1}
   isRepeated: 0

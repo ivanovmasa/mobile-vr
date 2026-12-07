@@ -93,7 +93,7 @@ public class LookToWalk : MonoBehaviour
 
     private void UpdateWalkingAudio()
     {
-        if (isWalking && !audioSource.isPlaying)
+        if (isWalking && !audioSource.isPlaying && Time.timeScale == 1)
         {
             audioSource.Play();
         }
