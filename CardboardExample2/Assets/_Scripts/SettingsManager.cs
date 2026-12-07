@@ -52,7 +52,7 @@ public class SettingsManager : PersistentSingleton<SettingsManager>
 
     public void SetMusicVolume(float volume)
     {
-        MusicVolume = volume;
+        MusicVolume = Mathf.Round(Mathf.Clamp01(volume) * 10f) / 10f;
         PlayerPrefs.SetFloat(MusicVolumeKey, volume);   
         VolumeChanged?.Invoke();
         PlayerPrefs.Save();
@@ -60,7 +60,7 @@ public class SettingsManager : PersistentSingleton<SettingsManager>
 
     public void SetEffectsVolume(float volume)
     {
-        EffectsVolume = volume;
+        EffectsVolume = Mathf.Round(Mathf.Clamp01(volume) * 10f) / 10f;
         PlayerPrefs.SetFloat(EffectsVolumeKey, volume);
         VolumeChanged?.Invoke();
         PlayerPrefs.Save();
@@ -68,7 +68,7 @@ public class SettingsManager : PersistentSingleton<SettingsManager>
 
     public void SetGazeToInteractDuration(float duration)
     {
-        GazeToInteractDuration = duration;
+        GazeToInteractDuration = Mathf.Round(Mathf.Clamp(duration, 0.4f, 5f) * 10f) / 10f;
         PlayerPrefs.SetFloat(GazeToInteractDurationKey, duration);
         GazeToInteractDurationChanged?.Invoke();
         PlayerPrefs.Save();

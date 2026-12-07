@@ -16,7 +16,7 @@ namespace NavKeypad
 
         private bool moving;
 
-        [SerializeField] private float gazeTimeToPressButton = 2f;
+       // [SerializeField] private float gazeTimeToPressButton = 2f;
         private bool isGazedAt = false;
         private float gazeDuration = 0f;
         private MeshRenderer meshRenderer;
@@ -36,6 +36,7 @@ namespace NavKeypad
             if (!isGazedAt) return;
 
             gazeDuration += Time.deltaTime;
+            float gazeTimeToPressButton = SettingsManager.Instance.GazeToInteractDuration;
 
             meshRenderer.material.color = Color.Lerp(defaultColor, gazeColor, gazeDuration / gazeTimeToPressButton);
 
