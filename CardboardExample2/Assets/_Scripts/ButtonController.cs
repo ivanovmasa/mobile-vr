@@ -10,7 +10,7 @@ public class ButtonController : MonoBehaviour
 
     [SerializeField] private Color defaultColor = Color.gray;
     [SerializeField] private Color gazeColor = Color.yellow; 
-    [SerializeField] private Color disabledColor = Color.blue;
+    [SerializeField] private Color disabledColor = Color.cyan;
     [Tooltip("If true, the button will repeatedly trigger the onClick event while gazed at, at the rate of the repeat interval.")]
     [SerializeField] private bool isRepeated = false;
     [SerializeField] private float repeatInterval = 0.3f;
@@ -20,6 +20,8 @@ public class ButtonController : MonoBehaviour
     public UnityEvent onClick;
     private bool hasActivated;
     private Collider gazeCollider;
+    public string DebugState =>
+    $"gazed: {isGazedAt}  disabled: {isDisabled}\ntime: {gazeDuration:F2}";
 
     void Awake()
     {
