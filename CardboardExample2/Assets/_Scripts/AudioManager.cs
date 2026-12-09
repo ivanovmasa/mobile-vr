@@ -78,6 +78,13 @@ public class AudioManager : PersistentSingleton<AudioManager>
         effectsAudioSource.PlayOneShot(audioClip, volume);
     }
 
+    public void PlayRandomSpacialSound(AudioClip[] audioClips, Vector3 position)
+    {
+        int randomAudioClipIndex = Random.Range(0, audioClips.Length);
+        AudioClip audioClip = audioClips[randomAudioClipIndex];
+        AudioSource.PlayClipAtPoint(audioClip, position);
+    }
+
     public void PlayMusic(AudioClip audioClip, float volume)
     {
         if (musicAudioSource.clip == audioClip)

@@ -25,7 +25,8 @@ public class BoxController : MonoBehaviour
     [SerializeField] private Axis rotationAxis = Axis.X;
 
     [Header("Effects")]
-    [SerializeField] private AudioClip[] openedAndClosedSoundEffects;
+    [SerializeField] private AudioClip[] openedSoundEffects;
+    [SerializeField] private AudioClip[] closedSoundEffects;
 
     private Vector3 closedPosition;
     private Quaternion closedRotation;
@@ -55,9 +56,11 @@ public class BoxController : MonoBehaviour
             isOpen = !isOpen;
             StartCoroutine(AnimateLid(isOpen ? openAngle : 0f));
 
-            if (openedAndClosedSoundEffects != null && openedAndClosedSoundEffects.Length > 0)
-                AudioManager.Instance.PlayRandomSound(openedAndClosedSoundEffects);
-            
+            if (openedSoundEffects != null && openedSoundEffects.Length > 0 && isOpen)
+                AudioManager.Instance.PlayRandomSpacialSound(openedSoundEffects, lid.position);
+            else if (closedSoundEffects != null && closedSoundEffects.Length > 0 && !isOpen)
+                AudioManager.Instance.PlayRandomSpacialSound(closedSoundEffects, lid.position);
+
             ResetGaze();
         }
 

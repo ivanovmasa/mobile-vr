@@ -6,18 +6,23 @@ public class FreeTeleport : MonoBehaviour
     [SerializeField] private float timeToTeleport = 2f;
     [Tooltip("How far the players gaze can deviate from the target spot.")]
     [SerializeField] private float delta = 0.5f;
+    [Tooltip("How long the gaze must stay on a spot before the indicator appears.")]
+    [SerializeField] private float lockOnTime = 0.2f;
+    [SerializeField] private GameObject teleportTargetIndicator;
 
     private Camera cam;
     private Rigidbody rb;
 
     private Vector3 teleportTarget;
     private bool hasTarget = false;
+    private bool indicatorShown = false;
     private float gazeDuration = 0f;
 
     private void Awake()
     {
         cam = Camera.main;
         rb = GetComponent<Rigidbody>();
+        teleportTargetIndicator.SetActive(false);
     }
 
     void Update()
@@ -30,12 +35,20 @@ public class FreeTeleport : MonoBehaviour
 
         if (!hasTarget || Vector3.Distance(point, teleportTarget) > delta)
         {
+            ResetGaze();
             hasTarget = true;
             teleportTarget = point;
-            gazeDuration = 0f;
+            return;
         }
 
         gazeDuration += Time.deltaTime;
+
+        if (!indicatorShown && gazeDuration >= lockOnTime)
+        {
+            indicatorShown = true;
+            teleportTargetIndicator.transform.position = teleportTarget + Vector3.up * 0.01f;
+            teleportTargetIndicator.SetActive(true);
+        }
 
         if (gazeDuration >= timeToTeleport)
         {
@@ -48,7 +61,9 @@ public class FreeTeleport : MonoBehaviour
     private void ResetGaze()
     {
         hasTarget = false;
+        indicatorShown = false;
         gazeDuration = 0f;
+        teleportTargetIndicator.SetActive(false);
     }
 
     private bool TryGetTeleportTarget(out Vector3 target)

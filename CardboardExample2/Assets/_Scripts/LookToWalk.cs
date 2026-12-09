@@ -29,12 +29,13 @@
 
 using System;
 using UnityEngine;
+using UnityEngine.XR.Interaction.Toolkit;
 
 // Moves the player in the direction they are facing while they look down past a set angle,
 // and plays a looping walking sound while moving.
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(AudioSource))]
-public class LookToWalk : MonoBehaviour
+public class LookToWalk : MonoBehaviour, ITunnelingVignetteProvider
 {
     [SerializeField] private float walkingSpeed = 3.0f;
     [SerializeField] private AudioClip walkingAudioEffect;
@@ -45,10 +46,15 @@ public class LookToWalk : MonoBehaviour
     [Tooltip("Looking further down than this (in degrees) stops walking. 90 means no upper limit.")]
     [SerializeField] private float maxLookDownAngle = 75f;
 
+    [SerializeField] TunnelingVignetteController vignetteController;
+    [SerializeField] VignetteParameters vignetteParams = new VignetteParameters();
+
     private Camera mainCamera;
     private Rigidbody rb;
     private AudioSource audioSource;
     private bool isWalking = false;
+
+    public VignetteParameters vignetteParameters => vignetteParams;
 
     private void Awake()
     {
@@ -68,7 +74,13 @@ public class LookToWalk : MonoBehaviour
     private void Update()
     {
         float pitch = GetHeadPitch();
+        bool wasWalking = isWalking;
         isWalking = pitch >= minLookDownAngle && pitch <= maxLookDownAngle;
+
+        if (isWalking && !wasWalking)
+            vignetteController.BeginTunnelingVignette(this);
+        else if (!isWalking && wasWalking)
+            vignetteController.EndTunnelingVignette(this);
 
         UpdateWalkingAudio();
     }
@@ -123,6 +135,7 @@ public class LookToWalk : MonoBehaviour
 
     private void OnDisable()
     {
+        if (isWalking) vignetteController.EndTunnelingVignette(this);
         isWalking = false;
         if (audioSource.isPlaying)
         {
