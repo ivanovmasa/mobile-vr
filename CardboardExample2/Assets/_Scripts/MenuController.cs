@@ -7,6 +7,9 @@ public class MenuController : MonoBehaviour
     [SerializeField] private GameObject settings;
     [SerializeField] private GameObject settingsButton;
     [SerializeField] private SettingsFunctions settingsFunctions;
+    [SerializeField] private GameObject tutorial;
+
+    private bool isFirstTime = true;
 
     private void OnEnable()
     {
@@ -28,8 +31,16 @@ public class MenuController : MonoBehaviour
 
     public void Play()
     {
-        Time.timeScale = 1f;
-        gameObject.SetActive(false);
-        settingsButton.SetActive(true);
+        if (isFirstTime)
+        {
+            gameObject.SetActive(false);
+            tutorial.SetActive(true);
+        }
+        else
+        {
+            Time.timeScale = 1f;
+            gameObject.SetActive(false);
+            settingsButton.SetActive(true);
+        }
     }
 }

@@ -12,6 +12,7 @@ public class SettingsFunctions : MonoBehaviour
     [SerializeField] private ButtonController teleportButton;
     [SerializeField] private GameObject settings;
     [SerializeField] private GameObject menu;
+    [SerializeField] private GameObject tutorial;
 
     public bool OpenedFromMenu { get; set; } = false;
 
@@ -69,7 +70,8 @@ public class SettingsFunctions : MonoBehaviour
 
     public void OpenTutorial()
     {
-        Debug.Log("Open tutorial");
+        gameObject.SetActive(false);
+        tutorial.SetActive(true);
     }
 
     public void SetWalk()
