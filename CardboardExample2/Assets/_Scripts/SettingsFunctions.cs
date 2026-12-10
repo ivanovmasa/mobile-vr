@@ -7,9 +7,13 @@ public class SettingsFunctions : MonoBehaviour
     [SerializeField] private TMP_Text musicFieldText;
     [SerializeField] private TMP_Text effectsFieldText;
     [SerializeField] private TMP_Text gazeFieldText;
+    [SerializeField] private TMP_Text lookUpAngleText;
     [SerializeField] private ButtonController walkingButton;
     [SerializeField] private ButtonController teleportButton;
     [SerializeField] private GameObject settings;
+    [SerializeField] private GameObject menu;
+
+    public bool OpenedFromMenu { get; set; } = false;
 
     private void OnEnable()
     {
@@ -43,16 +47,29 @@ public class SettingsFunctions : MonoBehaviour
         RefreshTexts();
     }
 
+    public void ChangeLookUpAngle(float amount)
+    {
+        float newAngle = SettingsManager.Instance.MinLookUpAngle + amount;
+        SettingsManager.Instance.SetMinLookUpAngle(newAngle);
+        RefreshTexts();
+    }
+
     private void RefreshTexts()
     {
         musicFieldText.text = Mathf.RoundToInt(SettingsManager.Instance.MusicVolume * 100) + "%";
         effectsFieldText.text = Mathf.RoundToInt(SettingsManager.Instance.EffectsVolume * 100) + "%";
         gazeFieldText.text = Math.Round(SettingsManager.Instance.GazeToInteractDuration, 1).ToString("F1") + "s";
+        lookUpAngleText.text = Math.Round(SettingsManager.Instance.MinLookUpAngle, 1).ToString("F1") + "°";
 
         bool walking = SettingsManager.Instance.Locomotion == LocomotionMode.LookToWalk;
         walkingButton.SetDisabled(walking);    
         teleportButton.SetDisabled(!walking);
 
+    }
+
+    public void OpenTutorial()
+    {
+        Debug.Log("Open tutorial");
     }
 
     public void SetWalk()
@@ -81,7 +98,15 @@ public class SettingsFunctions : MonoBehaviour
     {
         gameObject.SetActive(false);
         settings.SetActive(true);
-        Time.timeScale = 1f;
+
+        if (OpenedFromMenu)
+        {
+            OpenedFromMenu = false;
+            menu.SetActive(true);
+        }
+        else 
+            Time.timeScale = 1f;
+       
     }
 
     public void OpenSettings()

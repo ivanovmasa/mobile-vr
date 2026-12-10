@@ -10,8 +10,8 @@ public class PlayerPickupHandler : MonoBehaviour
     [SerializeField] private Transform holdPoint;
 
     [Header ("Nod to Drop Settings")]
-    [Tooltip("How far up (in degrees) the user must look for nod to count.")]
-    [SerializeField] private float minLookUpAngle = 25f;
+    //[Tooltip("How far up (in degrees) the user must look for nod to count.")]
+    //[SerializeField] private float minLookUpAngle = 25f;
     [Tooltip("Back within this many degrees of level counts as 'normal'.")]
     [SerializeField] private float normalAngle = 10f;
     [Tooltip("Max time between looking up and coming back to normal.")]
@@ -93,7 +93,7 @@ public class PlayerPickupHandler : MonoBehaviour
     {
         float pitch = GetHeadPitch();
 
-        if (pitch <= -minLookUpAngle)
+        if (pitch <= -SettingsManager.Instance.MinLookUpAngle)
         {
             if (!lookedUp)
             {

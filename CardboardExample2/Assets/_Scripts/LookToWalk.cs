@@ -77,9 +77,9 @@ public class LookToWalk : MonoBehaviour, ITunnelingVignetteProvider
         bool wasWalking = isWalking;
         isWalking = pitch >= minLookDownAngle && pitch <= maxLookDownAngle;
 
-        if (isWalking && !wasWalking)
+        if (isWalking && !wasWalking && Time.timeScale==1)
             vignetteController.BeginTunnelingVignette(this);
-        else if (!isWalking && wasWalking)
+        else if (!isWalking && wasWalking && Time.timeScale==1)
             vignetteController.EndTunnelingVignette(this);
 
         UpdateWalkingAudio();

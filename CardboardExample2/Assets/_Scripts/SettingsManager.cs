@@ -9,11 +9,14 @@ public class SettingsManager : PersistentSingleton<SettingsManager>
     private const string EffectsVolumeKey = "EffectsVolume";
     private const string LocomotionModeKey = "LocomotionMode";
     private const string GazeToInteractDurationKey = "GazeToInteractDuration";
+    private const string MinLookUpAngleKey = "MinLookUpAngle";
 
     public LocomotionMode Locomotion { get; private set; }
     public float MusicVolume { get; private set; }
     public float EffectsVolume { get; private set; } 
     public float GazeToInteractDuration { get; private set; }
+
+    public float MinLookUpAngle { get; private set; }
 
 
     public event Action<LocomotionMode> LocomotionChanged;
@@ -33,6 +36,7 @@ public class SettingsManager : PersistentSingleton<SettingsManager>
         EffectsVolume = PlayerPrefs.GetFloat(EffectsVolumeKey, 1f);
         Locomotion = (LocomotionMode)PlayerPrefs.GetInt(LocomotionModeKey, (int)LocomotionMode.LookToWalk);
         GazeToInteractDuration = PlayerPrefs.GetFloat(GazeToInteractDurationKey, 2f);
+        MinLookUpAngle = PlayerPrefs.GetFloat(MinLookUpAngleKey, 25f);
     }
 
     public void SetLocomotionMode(LocomotionMode mode)
@@ -71,6 +75,13 @@ public class SettingsManager : PersistentSingleton<SettingsManager>
         GazeToInteractDuration = Mathf.Round(Mathf.Clamp(duration, 0.4f, 5f) * 10f) / 10f;
         PlayerPrefs.SetFloat(GazeToInteractDurationKey, duration);
         GazeToInteractDurationChanged?.Invoke();
+        PlayerPrefs.Save();
+    }
+
+    public void SetMinLookUpAngle(float angle)
+    {
+        MinLookUpAngle = Mathf.Round(Mathf.Clamp(angle, 20f, 50f) * 10f) / 10f;
+        PlayerPrefs.SetFloat(MinLookUpAngleKey, angle);
         PlayerPrefs.Save();
     }
 
