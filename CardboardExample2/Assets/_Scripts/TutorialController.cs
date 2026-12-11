@@ -4,9 +4,18 @@ using UnityEngine.Video;
 
 public class TutorialController : MonoBehaviour
 {
-    [SerializeField] private TMP_Text tutorialText;
-    [SerializeField] private VideoPlayer videoPlayer;
+    [SerializeField] private GameObject[] pages;
     [SerializeField] private GameObject settingsButton;
+    [SerializeField] private ButtonController previousBtn;
+    [SerializeField] private ButtonController nextBtn;
+
+    private int current;
+
+    public void OnEnable()
+    {
+        current = 0;
+        ShowPage(current);
+    }
 
     public void CloseTutorial()
     {
@@ -15,22 +24,33 @@ public class TutorialController : MonoBehaviour
         Time.timeScale = 1f;
     }
 
+
     public void NextPage()
     {
-       // if (videoPlayer.isPlaying)
-       // {
-          //  videoPlayer.Pause();
-            tutorialText.text = "This is the end of the tutorial. You can now close it and start playing!";
-       // }
+        ShowPage(current + 1);
     }
 
     public void PreviousPage()
     {
-       // if (!videoPlayer.isPlaying)
-       // {
-       //     videoPlayer.Play();
-            tutorialText.text = "Welcome to the tutorial! In this tutorial, you will learn how to play the game and use the controls.";
-       // }
+        ShowPage(current - 1);
+    }
+
+    private void ShowPage(int index)
+    {
+        current = Mathf.Clamp(index, 0, pages.Length - 1);
+
+        for (int i = 0; i < pages.Length; i++)
+            pages[i].SetActive(i == current);
+
+        if (current > 0)
+            previousBtn.SetDisabled(false);
+        else
+            previousBtn.SetDisabled(true);
+
+        if(current < pages.Length - 1)
+            nextBtn.SetDisabled(false);
+        else
+            nextBtn.SetDisabled(true);
     }
 
 }
