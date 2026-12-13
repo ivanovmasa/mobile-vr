@@ -13,6 +13,10 @@ Assets used (all of them are from Unity asset store):
 
 
 
+Moon texture:
+
+* [Moon texture](https://www.reddit.com/r/Unity3D/comments/6sdq7s/i_just_made_a_seamless_lunar_surface_texture_you/) by u/danokablamo on Reddit
+
 
 
 Music and sound effects:
@@ -36,4 +40,8 @@ Music and sound effects:
 * 10480 metal door closing.wav by Robinhood76 -- https://freesound.org/s/622077/ -- License: Attribution NonCommercial 4.0 (boxClosed)
 * Closing Metal Door.wav by Mrthenoronha -- https://freesound.org/s/405418/ -- License: Attribution NonCommercial 4.0 (boxClosed2)
 * door close 3.wav by theplax -- https://freesound.org/s/609S734/ -- License: Attribution 4.0 (boxCLosed3)
+
+
+
+* space-ship-take-off-from-inside-vessel.wav by FracturedFocus -- https://freesound.org/s/160490/ -- License: Attribution 3.0
 

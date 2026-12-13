@@ -18,10 +18,29 @@ public class LaunchButton : MonoBehaviour
     [Header("Button Colors")]
     [SerializeField] private Color defaultColor = Color.red;
     [SerializeField] private Color gazeColor = Color.yellow;
+
+    [Header("Outside")]
+    [SerializeField] private Transform outside;          
+    [SerializeField] private float dropDistance = 600f;
+    [SerializeField] private float launchDuration = 8f;
+
+    [Header("Effects")]
+    [SerializeField] private AudioClip launchAudio;
+    [SerializeField] private float delayBeforeLiftoff = 2f;
+    [SerializeField] private GameObject missionCompletePanel;
+
+    [Header("Skybox")]
+    [SerializeField] private float skyboxPitch = 30f;
+
+    private bool launched;
+    private Material skyMat;
+
     private void Awake()
     {
         meshRenderer = GetComponent<MeshRenderer>();
         meshRenderer.material.color = defaultColor;
+        skyMat = new Material(RenderSettings.skybox); 
+        RenderSettings.skybox = skyMat;
     }
 
     private void Update()
@@ -36,6 +55,7 @@ public class LaunchButton : MonoBehaviour
         if (gazeDuration >= gazeTimeToPressButton)
         {
             PressButton();
+            StartLaunch();
         }
     }
 
@@ -48,12 +68,9 @@ public class LaunchButton : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
     public void OnPointerEnter()
     {
         isGazedAt = true;
-        // Instant color change.
-        // meshRenderer.material.color = gazeColor;
     }
 
     public void OnPointerExit()
@@ -66,6 +83,13 @@ public class LaunchButton : MonoBehaviour
         isGazedAt = false;
         gazeDuration = 0f;
         meshRenderer.material.color = defaultColor;
+    }
+
+    public void StartLaunch()
+    {
+        if (launched) return;
+        launched = true;
+        StartCoroutine(LaunchRoutine());
     }
 
     private IEnumerator MoveSmooth()
@@ -103,5 +127,29 @@ public class LaunchButton : MonoBehaviour
         transform.localPosition = endPos;
 
         moving = false;
+    }
+
+    private IEnumerator LaunchRoutine()
+    {
+        if (launchAudio != null) AudioManager.Instance.PlaySound(launchAudio);
+
+        yield return new WaitForSeconds(delayBeforeLiftoff);
+
+
+        Vector3 start = outside.position;
+        Vector3 end = start + Vector3.down * dropDistance;
+        float t = 0f;
+
+        while (t < 1f)
+        {
+            t += Time.deltaTime / launchDuration;
+            float eased = t * t; 
+            outside.position = Vector3.Lerp(start, end, eased);
+            skyMat.SetFloat("_Pitch", Mathf.Lerp(0f, skyboxPitch, eased));
+
+            yield return null;
+        }
+
+        if (missionCompletePanel != null) missionCompletePanel.SetActive(true);
     }
 }

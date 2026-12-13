@@ -42,6 +42,14 @@ namespace NavKeypad
         [SerializeField] private Renderer panelMesh;
         [SerializeField] private TMP_Text keypadDisplayText;
 
+        [Header("Box Counter")]
+        [SerializeField] private TMP_Text boxCounterText;
+        [SerializeField] private float counterRefreshInterval = 0.2f;
+        [SerializeField] private Color counterIncompleteColor = Color.white;
+        [SerializeField] private Color counterCompleteColor = new Color(0f, 0.62f, 0.07f);
+
+        private int lastItemCount = -1;
+
         private string currentInput;
         private bool displayingResult = false;
         private bool accessWasGranted = false;
@@ -51,6 +59,35 @@ namespace NavKeypad
         {
             ClearInput();
             panelMesh.material.SetVector("_EmissionColor", screenNormalColor * screenIntensity);
+        }
+
+        private void OnEnable()
+        {
+            lastItemCount = -1;
+            StartCoroutine(UpdateBoxCounterRoutine());
+        }
+
+        private IEnumerator UpdateBoxCounterRoutine()
+        {
+            var wait = new WaitForSeconds(counterRefreshInterval);
+            while (true)
+            {
+                UpdateBoxCounter();
+                yield return wait;
+            }
+        }
+
+        private void UpdateBoxCounter()
+        {
+            if (boxCounterText == null || boxInsideCollider == null) return;
+
+            int count = CountItemsInsideBox();
+            if (count == lastItemCount) return;
+            lastItemCount = count;
+
+            bool complete = count >= numberOfItemsRequiredInside;
+            boxCounterText.text = $"{Mathf.Min(count, numberOfItemsRequiredInside)}/{numberOfItemsRequiredInside}";
+            boxCounterText.color = complete ? counterCompleteColor : counterIncompleteColor;
         }
 
 

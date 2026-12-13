@@ -26,6 +26,7 @@ public class SettingsManager : PersistentSingleton<SettingsManager>
     protected override void Awake()
     {
         base.Awake();
+        Screen.sleepTimeout = SleepTimeout.NeverSleep;
         if (Instance != this) return;
         Load();
     }

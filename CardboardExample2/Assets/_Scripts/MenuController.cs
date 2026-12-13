@@ -31,15 +31,13 @@ public class MenuController : MonoBehaviour
 
     public void Play()
     {
-        if (isFirstTime)
-        {
-            gameObject.SetActive(false);
+        gameObject.SetActive(false);
+
+        if (PlayerPrefs.GetInt("TutorialSeen", 0) == 0)
             tutorial.SetActive(true);
-        }
         else
         {
             Time.timeScale = 1f;
-            gameObject.SetActive(false);
             settingsButton.SetActive(true);
         }
     }

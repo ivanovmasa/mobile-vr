@@ -19,6 +19,11 @@ public class TutorialController : MonoBehaviour
 
     public void CloseTutorial()
     {
+        if(PlayerPrefs.GetInt("TutorialSeen", 0) == 0)
+        {
+            PlayerPrefs.SetInt("TutorialSeen", 1);
+            PlayerPrefs.Save();
+        }
         gameObject.SetActive(false);
         settingsButton.SetActive(true);
         Time.timeScale = 1f;

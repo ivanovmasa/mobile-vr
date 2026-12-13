@@ -80,7 +80,6 @@ public class FreeTeleport : MonoBehaviour
 
     private void TeleportPlayerToPosition(Vector3 targetPosition)
     {
-        // Move to the teleporter horizontally, but keep the player's current height.
         Vector3 teleportPosition = new Vector3(targetPosition.x, transform.position.y, targetPosition.z);
         if (rb != null) rb.position = teleportPosition;
         else transform.position = teleportPosition;
