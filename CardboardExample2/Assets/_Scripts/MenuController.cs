@@ -9,8 +9,6 @@ public class MenuController : MonoBehaviour
     [SerializeField] private SettingsFunctions settingsFunctions;
     [SerializeField] private GameObject tutorial;
 
-    private bool isFirstTime = true;
-
     private void OnEnable()
     {
         Time.timeScale = 0f;

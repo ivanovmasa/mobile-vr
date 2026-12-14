@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -158,16 +159,26 @@ namespace NavKeypad
         
         private int CountItemsInsideBox()
         {
-            var colliders = Physics.OverlapBox(boxInsideCollider.bounds.center, boxInsideCollider.bounds.extents, boxInsideCollider.transform.rotation);
-            int count = 0;
-            foreach (var collider in colliders)
+            var box = (BoxCollider)boxInsideCollider;
+            Transform t = box.transform;
+
+            Vector3 center = t.TransformPoint(box.center);
+            Vector3 halfExtents = Vector3.Scale(box.size, t.lossyScale) * 0.5f;
+
+            var colliders = Physics.OverlapBox(center, halfExtents, t.rotation,
+                ~0, QueryTriggerInteraction.Collide);
+
+            var counted = new HashSet<GameObject>();
+            foreach (var col in colliders)
             {
-                if (collider.CompareTag("Collectable"))
-                {
-                    count++;
-                }
+                if (!col.CompareTag("Collectable")) continue;
+
+                Vector3 itemCenter = col.bounds.center;
+                if (box.ClosestPoint(itemCenter) != itemCenter) continue;
+
+                counted.Add(col.gameObject);
             }
-            return count;
+            return counted.Count;
         }
 
         private void AccessDenied()

@@ -447,7 +447,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: While in the settings, the game is paused.
+  m_text: The game is paused while the settings menu is open.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
   m_sharedMaterial: {fileID: -1746979770256071487, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
@@ -4437,7 +4437,7 @@ Transform:
   m_GameObject: {fileID: 321446780}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.0131, z: 0.265}
+  m_LocalPosition: {x: -0, y: 0.0131, z: 0.297}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4462,8 +4462,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.9, y: 0.4, z: 0.001}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.9, y: 0.4, z: 0.030957177}
+  m_Center: {x: 9.1859135e-18, y: 0, z: -0.014978595}
 --- !u!1001 &337007103
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8126,7 +8126,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &580123817
 Transform:
   m_ObjectHideFlags: 0
@@ -8603,8 +8603,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'To interact with the objects, gaze at them for 2 seconds. That number
-    can be changed in the settings. '
+  m_text: To interact with an object, gaze at them for 2 seconds. You can change
+    this duration in the settings
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
   m_sharedMaterial: {fileID: -1746979770256071487, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
@@ -9221,8 +9221,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "There's two styles of movement. \nYou can look down to walk (default style)
-    or to teleport. Styles can be changed in the settings."
+  m_text: "There are two styles of movement. \nYou can look down to walk (default
+    style) or to teleport. Styles can be changed in the settings."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
   m_sharedMaterial: {fileID: -1746979770256071487, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
@@ -9370,7 +9370,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -27.4}
+  m_AnchoredPosition: {x: 0, y: -30.2}
   m_SizeDelta: {x: 536, y: 402}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &717251240
@@ -9543,7 +9543,7 @@ Transform:
   m_GameObject: {fileID: 734240995}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0, y: 0.0131, z: -0.265}
+  m_LocalPosition: {x: 0, y: 0.0131, z: -0.294}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -9568,8 +9568,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.9, y: 0.4, z: 0.001}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.9, y: 0.4, z: 0.034954704}
+  m_Center: {x: 1.9218225e-17, y: 0, z: 0.016977359}
 --- !u!4 &742214927 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 445162, guid: 8bb10558cac674d6b80301b2a954ed67, type: 3}
@@ -9655,9 +9655,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Congrats! You've landed on the moon. \nBut during the landing, all the
-    power cells got lost.\n \nCollect them and put them back in the box. Each cell
-    has one number of the password to the control room. \n\nEnter the control room
-    to launch the ship and go back home. "
+    power cells were scattered.\n \nCollect them and put them back in the box. Each
+    cell has one digit and its position in  the control room password. \n\nEnter
+    the control room to launch the ship and go back home. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
   m_sharedMaterial: {fileID: -1746979770256071487, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
@@ -10880,8 +10880,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.001, y: 0.4, z: 0.5}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.043428723, y: 0.4, z: 0.6076894}
+  m_Center: {x: -0.021214366, y: 0, z: -0.0006979257}
 --- !u!1001 &825002136
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11180,8 +11180,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Make sure that all power cells are in the box before typing in the password.
-    If you're wrong, or they're not the keypad will notify you.
+  m_text: Make sure that all power cells are in the box before you enter the password.
+    If the password is wrong or a cell is missing, the keypad will let you know.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
   m_sharedMaterial: {fileID: -1746979770256071487, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
@@ -14556,7 +14556,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxDistance: 15
   timeToTeleport: 2
-  delta: 0.5
+  delta: 1
   lockOnTime: 0.4
   teleportTargetIndicator: {fileID: 206125787}
 --- !u!114 &1136334802
@@ -15325,8 +15325,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.001, y: 0.4, z: 0.5}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.041163314, y: 0.40005788, z: 0.60425925}
+  m_Center: {x: 0.020081665, y: 0.000028938055, z: -0.00078876317}
 --- !u!1 &1184281478 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 117722, guid: a6899fb2bdf074b849737fb13a5b2863, type: 3}
@@ -20063,7 +20063,7 @@ MonoBehaviour:
   launchAudio: {fileID: 8300000, guid: 1f2af88fb54f5c34790e30dc19950c2d, type: 3}
   delayBeforeLiftoff: 2
   missionCompletePanel: {fileID: 534015937}
-  skyboxPitch: 30
+  skyboxPitch: -30
 --- !u!1 &1488370252
 GameObject:
   m_ObjectHideFlags: 0
@@ -21857,7 +21857,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -25.3}
+  m_AnchoredPosition: {x: 0, y: -28.1}
   m_SizeDelta: {x: 536, y: 402}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1606663946
@@ -22423,8 +22423,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.9, y: 0.4, z: 0.5}
-  m_Center: {x: 0, y: 0, z: 0}
+  m_Size: {x: 0.9, y: 0.4, z: 0.5033865}
+  m_Center: {x: -3.693057e-18, y: 0, z: 0.0016932487}
 --- !u!1 &1657830622
 GameObject:
   m_ObjectHideFlags: 0
@@ -26746,7 +26746,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1876287655
 RectTransform:
   m_ObjectHideFlags: 0
@@ -31252,8 +31252,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Power cells can be picked up, and dropped by nodding. Angle of the nod
-    can be changed in settings. '
+  m_text: Power cells are picked up by gazing at them and dropped by nodding. You
+    can change the nod angle in the settings.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
   m_sharedMaterial: {fileID: -1746979770256071487, guid: f33b3f8c4376d0d47a4ee3d0033f40cb, type: 2}
