@@ -43,5 +43,10 @@ Music and sound effects:
 
 
 
+* Item Sparkle by Mr.\_Fritz\_ -- https://freesound.org/s/545238/ -- License: Creative Commons 0
+* Button Push by earth\_cord -- https://freesound.org/s/635915/ -- License: Creative Commons 0
+
+
+
 * space-ship-take-off-from-inside-vessel.wav by FracturedFocus -- https://freesound.org/s/160490/ -- License: Attribution 3.0
 

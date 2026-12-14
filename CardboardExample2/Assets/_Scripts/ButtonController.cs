@@ -14,6 +14,7 @@ public class ButtonController : MonoBehaviour
     [Tooltip("If true, the button will repeatedly trigger the onClick event while gazed at, at the rate of the repeat interval.")]
     [SerializeField] private bool isRepeated = false;
     [SerializeField] private float repeatInterval = 0.3f;
+    [SerializeField] private AudioClip clickSoundEffect;
 
     private Image buttonImage;
     public bool isDisabled = false;
@@ -44,6 +45,8 @@ public class ButtonController : MonoBehaviour
         if (gazeDuration >= timeNeeded)
         {
             onClick?.Invoke();
+
+            AudioManager.Instance.PlaySound(clickSoundEffect);
 
             if (isRepeated)
             {

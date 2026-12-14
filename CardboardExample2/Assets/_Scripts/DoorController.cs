@@ -18,7 +18,7 @@ public class DoorController : MonoBehaviour
         if (isOpen) return;      
 
         isOpen = true;        
-        AudioManager.Instance.PlaySound(doorSoundEffect);
+        AudioManager.Instance.PlaySpacialSound(doorSoundEffect, transform.position);
         StartCoroutine(Slide(Vector3.up * slideDistance));
 
     }

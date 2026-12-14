@@ -10,6 +10,8 @@ public class FreeTeleport : MonoBehaviour
     [SerializeField] private float lockOnTime = 0.2f;
     [SerializeField] private GameObject teleportTargetIndicator;
 
+    [SerializeField] private AudioClip teleportSoundEffect;
+
     private Camera cam;
     private Rigidbody rb;
 
@@ -53,6 +55,7 @@ public class FreeTeleport : MonoBehaviour
         if (gazeDuration >= timeToTeleport)
         {
             TeleportPlayerToPosition(teleportTarget);
+            AudioManager.Instance.PlaySound(teleportSoundEffect);
             ResetGaze();
         }
 

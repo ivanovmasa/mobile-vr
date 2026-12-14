@@ -37,10 +37,13 @@ public class PlayerPickupHandler : MonoBehaviour
 
     private void Update()
     {
-        if (holdingObject == null)
+        if (holdingObject == null || Time.timeScale == 0f)
+        {
+            lookedUp = false;
             return;
+        }
 
-        if(DidLookUp()) 
+        if (DidLookUp()) 
             Drop();
 
     }

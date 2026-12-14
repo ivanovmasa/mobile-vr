@@ -13,8 +13,13 @@ namespace NavKeypad
         [Header("Events")]
         [SerializeField] private UnityEvent onAccessGranted;
         [SerializeField] private UnityEvent onAccessDenied;
-        [Header("Combination Code (9 Numbers Max)")]
-        [SerializeField] private int keypadCombo = 12345;
+        //[Header("Combination Code (9 Numbers Max)")]
+        //[SerializeField] private int keypadCombo = 12345;
+
+        [Header("Random Code")]
+        [SerializeField] private bool randomizeCode = true;
+        [Tooltip("Cells in code order: first digit, second digit...")]
+        [SerializeField] private CellDigit[] cells;
 
         public UnityEvent OnAccessGranted => onAccessGranted;
         public UnityEvent OnAccessDenied => onAccessDenied;
@@ -55,9 +60,26 @@ namespace NavKeypad
         private bool displayingResult = false;
         private bool accessWasGranted = false;
         private bool areItemsInside = false;
+        private readonly HashSet<GameObject> countedItems = new HashSet<GameObject>();
+        private readonly Collider[] overlapResults = new Collider[32];
+
+        private int keypadCombo = 12345; // Default code, will be randomized if randomizeCode is true
 
         private void Awake()
         {
+            if (randomizeCode && cells.Length > 0)
+            {
+                int code = 0;
+                for (int i = 0; i < cells.Length; i++)
+                {
+                    // first digit 1-9 so the code never starts with 0
+                    int digit = i == 0 ? UnityEngine.Random.Range(1, 10) : UnityEngine.Random.Range(0, 10);
+                    cells[i].SetDigit(digit);
+                    code = code * 10 + digit;
+                }
+                keypadCombo = code;
+            }
+
             ClearInput();
             panelMesh.material.SetVector("_EmissionColor", screenNormalColor * screenIntensity);
         }
@@ -165,20 +187,21 @@ namespace NavKeypad
             Vector3 center = t.TransformPoint(box.center);
             Vector3 halfExtents = Vector3.Scale(box.size, t.lossyScale) * 0.5f;
 
-            var colliders = Physics.OverlapBox(center, halfExtents, t.rotation,
-                ~0, QueryTriggerInteraction.Collide);
+            int hitCount = Physics.OverlapBoxNonAlloc(center, halfExtents, overlapResults, t.rotation,
+               ~0, QueryTriggerInteraction.Collide);
 
-            var counted = new HashSet<GameObject>();
-            foreach (var col in colliders)
+            countedItems.Clear();
+            for (int i = 0; i < hitCount; i++)
             {
+                Collider col = overlapResults[i];
                 if (!col.CompareTag("Collectable")) continue;
 
                 Vector3 itemCenter = col.bounds.center;
                 if (box.ClosestPoint(itemCenter) != itemCenter) continue;
 
-                counted.Add(col.gameObject);
+                countedItems.Add(col.gameObject);
             }
-            return counted.Count;
+            return countedItems.Count;
         }
 
         private void AccessDenied()
